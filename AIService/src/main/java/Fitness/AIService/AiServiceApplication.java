@@ -11,5 +11,4 @@ public class AiServiceApplication {
         System.out.println("ENV KEY = " + System.getenv("GEMINI_KEY"));
 		SpringApplication.run(AiServiceApplication.class, args);
 	}
-
 }
