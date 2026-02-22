@@ -18,7 +18,13 @@ public class ActivityController {
     private ActivityService activityService;
 
     @PostMapping("/register")
-    public ResponseEntity<ActivityResponse> trackActivity(@RequestBody ActivityRequest request){
+    public ResponseEntity<ActivityResponse> trackActivity(@RequestBody ActivityRequest request, @RequestHeader("X-User-ID") String userId){
+        request.setUserId(userId);
         return ResponseEntity.ok(activityService.trackActivity(request));
+    }
+
+    @GetMapping("/getActivity")
+    public ResponseEntity<List<ActivityResponse>> getUserActivities(@RequestHeader("X-User-ID") String userId) {
+        return ResponseEntity.ok(activityService.getUserActivities(userId));
     }
 }
